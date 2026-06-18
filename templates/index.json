@@ -276,9 +276,43 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "promo_announcement_bar": {
+      "type": "promo-announcement-bar",
+      "blocks": {
+        "announcement_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Free Shipping on orders over $50</p>"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Use code WELCOME10 for 10% off your first order</p>"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>New arrivals every week — shop the latest styles</p>"
+          }
+        }
+      },
+      "block_order": ["announcement_1", "announcement_2", "announcement_3"],
+      "settings": {
+        "enable_slider": true,
+        "speed": 5,
+        "section_width": "full-width",
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "divider_width": 0,
+        "padding-block-start": 12,
+        "padding-block-end": 12
+      }
     }
   },
   "order": [
+    "promo_announcement_bar",
     "hero_jVaWmY",
     "product_list_fa6P9H"
   ]
