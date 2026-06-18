@@ -1,0 +1,324 @@
+{% liquid
+  assign slider_enabled = section.settings.enable_slider
+  assign autoplay = false
+  assign show_arrows = false
+
+  if slider_enabled and section.blocks.size > 1
+    assign autoplay = true
+    assign show_arrows = true
+  endif
+%}
+
+{% if section.blocks.size > 1 and slider_enabled %}
+  <script
+    src="{{ 'announcement-bar.js' | asset_url }}"
+    type="module"
+    fetchpriority="low"
+  ></script>
+{% endif %}
+
+{% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+
+<div class="section-background color-custom-{{ section.id }}"></div>
+
+<aside
+  class="promo-announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
+  aria-label="Promotional announcements"
+  style="
+    {% render 'spacing-padding', settings: section.settings %};
+    --border-bottom-width: {{ section.settings.divider_width }}px;
+    {% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}
+    {% if section.settings.text_color != blank %} --color-foreground: {{ section.settings.text_color }}; --color-foreground-rgb: {{ section.settings.text_color.rgb }};{% endif %}
+  "
+>
+  <announcement-bar-component
+    class="promo-announcement-bar__slider"
+    {% if autoplay %}
+      autoplay="{{ section.settings.speed }}" aria-live="polite"
+    {% endif %}
+  >
+    {% if show_arrows %}
+      {% render 'slideshow-arrows', icon_style: 'chevron' %}
+    {% endif %}
+
+    <div class="promo-announcement-bar__slides">
+      {% for block in section.blocks %}
+        {%- assign plain_text = block.settings.text | strip_newlines | strip_html | strip -%}
+        {%- unless plain_text == '' -%}
+          <slideshow-slide
+            ref="slides[]"
+            class="promo-announcement-bar__slide"
+            {{ block.shopify_attributes }}
+            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+          >
+            <div
+              class="promo-announcement-bar__text"
+              {% if block.settings.text_color != blank %}
+                style="color: {{ block.settings.text_color }};"
+              {% endif %}
+            >
+              {{ block.settings.text }}
+            </div>
+            {% if block.settings.link != blank %}
+              <a
+                class="promo-announcement-bar__link"
+                href="{{ block.settings.link }}"
+                {% if block.settings.open_link_in_new_tab %}
+                  target="_blank" rel="noopener noreferrer"
+                {% endif %}
+              >
+                <span class="visually-hidden">{{ block.settings.text | strip_html }}</span>
+              </a>
+            {% endif %}
+          </slideshow-slide>
+        {%- endunless -%}
+      {% endfor %}
+    </div>
+  </announcement-bar-component>
+</aside>
+
+{% stylesheet %}
+  .promo-announcement-bar {
+    border-block-end: var(--border-bottom-width, 0px) solid var(--color-border);
+  }
+
+  .promo-announcement-bar__slider {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+
+    @media screen and (max-width: 749px) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .promo-announcement-bar__slides {
+    display: grid;
+    grid: [stack] auto / [stack] auto;
+    width: calc(100% - var(--button-size, 2rem) * 2);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .promo-announcement-bar__slides > * {
+    grid-area: stack;
+  }
+
+  .promo-announcement-bar__slide {
+    place-content: center;
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    content-visibility: visible;
+    text-align: center;
+
+    &[aria-hidden='true'] {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .promo-announcement-bar__text {
+    margin: 0;
+    line-height: 1;
+  }
+
+  .promo-announcement-bar__text p {
+    margin: 0;
+    line-height: 1;
+  }
+
+  .promo-announcement-bar__link {
+    position: absolute;
+    inset: 0;
+  }
+
+  .promo-announcement-bar__slider slideshow-arrows {
+    padding: 0;
+    mix-blend-mode: normal;
+    align-items: center;
+  }
+
+  .promo-announcement-bar__slider slideshow-arrows .slideshow-control {
+    color: var(--color-foreground);
+  }
+
+  .promo-announcement-bar__slider .slideshow-control {
+    display: flex;
+    padding: 0;
+    width: var(--button-size);
+    height: var(--button-size);
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    animation: none;
+
+    @media screen and (min-width: 750px) {
+      --slideshow-control-offset: calc((var(--button-size) - var(--icon-size-xs)) / 2);
+
+      .section--page-width &.slideshow-control--previous {
+        transform: translateX(var(--slideshow-control-offset));
+      }
+    }
+  }
+
+  .promo-announcement-bar__slider .slideshow-control .svg-wrapper {
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Promo Announcement Bar",
+  "tag": "section",
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Message",
+          "default": "<p>Free Shipping on orders over $50</p>"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_link_in_new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Message text color",
+          "info": "Overrides the section text color for this message."
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable slider",
+      "info": "Automatically cycles through announcements. Requires more than one message block.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Time per slide (seconds)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "sec",
+      "visible_if": "{{ section.settings.enable_slider }}"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "placeholder": "Default"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "placeholder": "Default"
+    },
+    {
+      "type": "range",
+      "id": "divider_width",
+      "label": "Divider thickness",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "placeholder": "Default",
+      "visible_if": "{{ section.settings.divider_width > 0 }}"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Announcement Bar",
+      "blocks": {
+        "announcement_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Free Shipping on orders over $50</p>"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Use code WELCOME10 for 10% off your first order</p>"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>New arrivals every week — shop the latest styles</p>"
+          }
+        }
+      },
+      "block_order": ["announcement_1", "announcement_2", "announcement_3"]
+    }
+  ]
+}
+{% endschema %}
