@@ -1,0 +1,167 @@
+{%- liquid
+  assign description = product.description
+  assign materials  = product.metafields.custom.product_materials.value
+  assign shipping   = product.metafields.custom.shipping_info.value
+
+  assign has_content = false
+  if description != blank or materials != blank or shipping != blank
+    assign has_content = true
+  endif
+-%}
+
+{%- if has_content -%}
+
+<div
+  class="product-metafields-info section section--{{ section.settings.section_width }} spacing-style"
+  style="{% render 'spacing-padding', settings: section.settings %};"
+>
+  <div
+    class="accordion accordion--caret accordion--dividers"
+    style="{% if section.settings.max_width > 0 %}max-width: {{ section.settings.max_width }}px;{% endif %}"
+  >
+
+    {%- if description != blank -%}
+      {%- capture description_row -%}
+        <details class="details">
+          <summary class="details__header">
+            {{- section.settings.description_heading | default: 'Description' }}
+            <span class="svg-wrapper icon-caret icon-animated">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </summary>
+          <div class="details-content product-metafields-info__content rte">
+            {{ description }}
+          </div>
+        </details>
+      {%- endcapture -%}
+      {%- render 'accordion-custom-component', children: description_row, open_by_default_on_desktop: true, open_by_default_on_mobile: false -%}
+    {%- endif -%}
+
+    {%- if materials != blank -%}
+      {%- capture materials_row -%}
+        <details class="details">
+          <summary class="details__header">
+            {{- section.settings.materials_heading | default: 'Materials' }}
+            <span class="svg-wrapper icon-caret icon-animated">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </summary>
+          <div class="details-content product-metafields-info__content">
+            {{ materials }}
+          </div>
+        </details>
+      {%- endcapture -%}
+      {%- render 'accordion-custom-component', children: materials_row -%}
+    {%- endif -%}
+
+    {%- if shipping != blank -%}
+      {%- capture shipping_row -%}
+        <details class="details">
+          <summary class="details__header">
+            {{- section.settings.shipping_heading | default: 'Shipping' }}
+            <span class="svg-wrapper icon-caret icon-animated">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </summary>
+          <div class="details-content product-metafields-info__content">
+            {{ shipping }}
+          </div>
+        </details>
+      {%- endcapture -%}
+      {%- render 'accordion-custom-component', children: shipping_row -%}
+    {%- endif -%}
+
+  </div>
+</div>
+
+{%- endif -%}
+
+{% stylesheet %}
+  .product-metafields-info__content {
+    padding-block: var(--padding-sm);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product Info Accordions",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "description_heading",
+      "label": "Description heading",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "materials_heading",
+      "label": "Materials heading",
+      "default": "Materials"
+    },
+    {
+      "type": "text",
+      "id": "shipping_heading",
+      "label": "Shipping heading",
+      "default": "Shipping"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "info": "Set to 0 for no limit.",
+      "min": 0,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Info Accordions"
+    }
+  ]
+}
+{% endschema %}
