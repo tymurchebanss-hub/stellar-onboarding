@@ -1,0 +1,111 @@
+{% comment %}
+  Product Description Above Gallery
+  Renders the product description full-width above the media gallery + details grid.
+  Uses product.description directly from the product context.
+{% endcomment %}
+
+{%- if product.description != blank -%}
+
+  {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+
+  <div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+
+  <div
+    class="prod-desc-above spacing-style section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+    style="{% render 'spacing-padding', settings: section.settings %};"
+  >
+    <div class="prod-desc-above__inner rte">
+      {{ product.description }}
+    </div>
+
+    {%- if section.settings.show_divider -%}
+      <hr class="prod-desc-above__divider">
+    {%- endif -%}
+  </div>
+
+{%- endif -%}
+
+{% stylesheet %}
+  .prod-desc-above__inner {
+    max-width: 72ch;
+  }
+
+  .prod-desc-above__divider {
+    border: none;
+    border-block-end: 1px solid var(--color-border);
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product Description",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "placeholder": "Default"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider below description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Description",
+      "settings": {
+        "section_width": "page-width",
+        "show_divider": true,
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    }
+  ]
+}
+{% endschema %}
