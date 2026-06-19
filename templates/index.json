@@ -276,10 +276,21 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "popup_notification": {
+      "type": "popup-notification",
+      "settings": {
+        "heading": "Don't miss out!",
+        "text": "<p>Sign up for exclusive offers and updates from our store.</p>",
+        "button_label": "Shop now",
+        "scroll_threshold": 50,
+        "position": "bottom-right"
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "popup_notification"
   ]
 }
