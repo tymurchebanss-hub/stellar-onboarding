@@ -1,0 +1,188 @@
+/* ─── Layout ─────────────────────────────────────────────── */
+.custom-footer-columns {
+  box-sizing: border-box;
+  padding-block: 48px;
+  padding-inline: var(--page-margin, 24px);
+}
+
+.custom-footer-columns.section--page-width {
+  max-width: var(--page-width, 1200px);
+  margin-inline: auto;
+}
+
+.custom-footer-columns__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer-columns__inner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+/* ─── Column shared ──────────────────────────────────────── */
+.custom-footer-columns__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.custom-footer-columns__heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: currentColor;
+}
+
+/* ─── Column 1: Nav ──────────────────────────────────────── */
+.custom-footer-columns__nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.custom-footer-columns__nav-link {
+  text-decoration: none;
+  color: currentColor;
+  font-size: 0.9375rem;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.custom-footer-columns__nav-link:hover,
+.custom-footer-columns__nav-link:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.custom-footer-columns__nav-link--active {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* ─── Column 2: Social ───────────────────────────────────── */
+.custom-footer-columns__social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.custom-footer-columns__social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: currentColor;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.custom-footer-columns__social-link:hover,
+.custom-footer-columns__social-link:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.custom-footer-columns__social-icon {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.custom-footer-columns__social-label {
+  /* Visually hidden by default; shown when icons-only layout is off */
+  font-size: 0.875rem;
+}
+
+/* ─── Column 3: Sign-up Form ─────────────────────────────── */
+.custom-footer-columns__signup-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.custom-footer-columns__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.custom-footer-columns__form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-footer-columns__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.custom-footer-columns__input-row {
+  display: flex;
+  gap: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px currentColor;
+  transition: box-shadow 0.2s ease;
+}
+
+.custom-footer-columns__input-row:focus-within {
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.custom-footer-columns__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: currentColor;
+  font-size: 0.9375rem;
+  padding: 10px 14px;
+  outline: none;
+}
+
+.custom-footer-columns__input::placeholder {
+  opacity: 0.45;
+}
+
+.custom-footer-columns__submit {
+  flex-shrink: 0;
+  border: none;
+  border-left: 1px solid currentColor;
+  background: currentColor;
+  color: var(--color-background, #fff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-footer-columns__submit:hover,
+.custom-footer-columns__submit:focus-visible {
+  opacity: 0.85;
+}
+
+.custom-footer-columns__submit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
