@@ -190,10 +190,31 @@
         "padding-block-start": 20,
         "padding-block-end": 48
       }
+    },
+    "custom_footer_columns_main": {
+      "type": "custom-footer-columns",
+      "blocks": {},
+      "settings": {
+        "section_width": "page-width",
+        "nav_heading": "Navigate",
+        "nav_menu": "main-menu",
+        "social_heading": "Follow Us",
+        "facebook_url": "https://www.facebook.com/",
+        "instagram_url": "https://www.instagram.com/",
+        "twitter_url": "https://x.com/",
+        "youtube_url": "https://www.youtube.com/",
+        "linkedin_url": "",
+        "signup_heading": "Stay in the loop",
+        "signup_subtext": "Get exclusive deals and early access to new products.",
+        "email_label": "Email address",
+        "email_placeholder": "you@example.com",
+        "submit_label": "Subscribe"
+      }
     }
   },
   "order": [
     "footer_m9NzUG",
+    "custom_footer_columns_main",
     "footer_utilities_jLGE8U"
   ]
 }
